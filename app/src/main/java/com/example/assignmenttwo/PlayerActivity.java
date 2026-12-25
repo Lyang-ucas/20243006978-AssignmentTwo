@@ -26,7 +26,12 @@ public class PlayerActivity extends AppCompatActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_player);
+        // On a short screen the six colours and the button need more space.
+        if (getResources().getConfiguration().screenHeightDp < 760) {
+            setContentView(R.layout.activity_player_small);
+        } else {
+            setContentView(R.layout.activity_player);
+        }
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
