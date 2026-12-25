@@ -44,6 +44,14 @@ public class GameActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        if (isFinishing()) {
+            gameLogic.stopGame();
+        }
+    }
+
+    @Override
     protected void onDestroy() {
         gameLogic.stopGame();
         super.onDestroy();

@@ -7,4 +7,5 @@
     <string name="empty_hole">Empty hole</string>
     <string name="mole">Mole</string>
     <string name="score">Score: %1$d</string>
+    <string name="time">Time: %1$d</string>
 </resources>
