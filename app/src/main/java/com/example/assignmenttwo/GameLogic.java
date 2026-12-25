@@ -12,6 +12,7 @@ import java.util.Random;
 public class GameLogic {
     private static final long MOLE_DISPLAY_TIME = 1000;
 
+    private int currentScore;
     private int currentMoleIndex = -1;
     private final Handler moleHandler = new Handler(Looper.getMainLooper());
     private Runnable moleRunnable;
@@ -31,10 +32,19 @@ public class GameLogic {
         for (int i = 0; i < moleViews.size(); i++) {
             Mole mole = new Mole(i, moleViews.get(i));
             moles.add(mole);
+            mole.getImageView().setOnClickListener(v -> {
+                if (isGameRunning && mole.isVisible() && mole.getIndex() == currentMoleIndex) {
+                    currentScore++;
+                    hideMole();
+                    updateScoreText();
+                }
+            });
         }
     }
 
     public void startGame() {
+        currentScore = 0;
+        updateScoreText();
         isGameRunning = true;
         startMoleLoop();
     }
@@ -72,9 +82,13 @@ public class GameLogic {
     }
 
     private void hideMole() {
-        if (currentMoleIndex != -1) {
+        if (currentMoleIndex != -1 && moles.get(currentMoleIndex).isVisible()) {
             moles.get(currentMoleIndex).setVisible(false);
         }
+    }
+
+    private void updateScoreText() {
+        scoreTextView.setText(context.getString(R.string.score, currentScore));
     }
 
     public void stopGame() {
