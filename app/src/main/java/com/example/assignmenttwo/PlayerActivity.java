@@ -9,6 +9,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -69,7 +70,7 @@ public class PlayerActivity extends AppCompatActivity {
         }
 
         view.setEnabled(false);
-        Player player = new Player(name, getDrawable(avatar), finalScore);
+        Player player = new Player(name, AppCompatResources.getDrawable(this, avatar), finalScore);
         leaderboardInstance.updateLeaderboard(player);
 
         startActivity(new Intent(this, LeaderboardActivity.class));
