@@ -19,6 +19,7 @@
             android:scaleType="centerInside"
             android:src="@drawable/img_wakamole_text" />
 
+        <!-- The timer and score share this row equally. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -45,6 +46,7 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Number the nine holes from left to right, one row at a time. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

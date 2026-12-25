@@ -13,6 +13,7 @@
         android:scaleType="centerInside"
         android:src="@drawable/img_wakamole_text" />
 
+    <!-- Show the score from the game that just finished. -->
     <TextView
         android:id="@+id/tv_playerscore"
         android:layout_width="match_parent"
@@ -59,6 +60,7 @@
             android:textAppearance="@android:style/TextAppearance.Material.Headline"
             android:textColor="@color/purple" />
 
+        <!-- The player can pick only one avatar colour. -->
         <RadioGroup
             android:id="@+id/rg_avatar"
             android:layout_width="match_parent"

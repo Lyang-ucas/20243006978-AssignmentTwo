@@ -13,6 +13,7 @@
         android:scaleType="centerInside"
         android:src="@drawable/img_wackamole_banner" />
 
+    <!-- Each button is centred in its own space below the banner. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

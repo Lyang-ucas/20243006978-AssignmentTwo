@@ -4,6 +4,7 @@
     android:background="@android:color/white"
     android:fillViewport="true">
 
+    <!-- On short screens, scroll down to reach the Submit button. -->
     <include
         layout="@layout/activity_player"
         android:layout_width="match_parent"
